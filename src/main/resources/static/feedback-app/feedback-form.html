@@ -1,0 +1,25 @@
+<div>
+    <h2>Submit Feedback</h2>
+    <form ng-submit="submitFeedback()">
+        <label>Name:</label>
+        <input type="text" ng-model="feedback.name" maxlength="100">
+        <br>
+        <label>Email:</label>
+        <input type="email" ng-model="feedback.email" maxlength="100">
+        <br>
+        <label>Contact Type:</label>
+        <select ng-model="feedback.contactType" required>
+            <option value="" disabled selected>Select contact type</option>
+            <option value="GENERAL">General</option>
+            <option value="MARKETING">Marketing</option>
+            <option value="SUPPORT">Support</option>
+        </select>
+        <br>
+        <label>Message:</label>
+        <textarea ng-model="feedback.message" maxlength="1000" required></textarea>
+        <br>
+        <button type="submit">Submit feedback</button>
+        <div ng-if="success" style="color: green;">Feedback submitted!</div>
+        <div ng-if="error" style="color: red;">Error submitting feedback feedback.</div>
+    </form>
+</div>

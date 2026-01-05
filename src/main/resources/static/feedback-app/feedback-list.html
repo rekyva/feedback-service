@@ -1,0 +1,36 @@
+<div ng-controller="FeedbackListController">
+    <h2>Submitted Feedbacks</h2>
+    <label>Contack Type:
+        <select ng-model="filter.contactType">
+            <option value="">All</option>
+            <option value="GENERAL">General</option>
+            <option value="MARKETING">Marketing</option>
+            <option value="SUPPORT">Support</option>
+        </select>
+    </label>
+    <label> Sort Created At:
+        <select ng-model="filter.sortDirection">
+            <option value="ASC">Ascending</option>
+            <option value="DESC">Descending</option>
+        </select>
+    </label>
+    <button ng-click="loadFeedbacks()">Filter</button>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact Type</th>
+            <th>Message</th>
+            <th>Created At</th>
+        </tr>
+        <tr ng-repeat="fb in feedbacks">
+            <td>{{fb.id}}</td>
+            <td>{{fb.name}}</td>
+            <td>{{fb.email}}</td>
+            <td>{{fb.contactType}}</td>
+            <td>{{fb.message}}</td>
+            <td>{{fb.createdAt}}</td>
+        </tr>
+    </table>
+</div>
